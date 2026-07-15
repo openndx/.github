@@ -77,7 +77,7 @@ Ensure you have the following installed:
 
 OpenNDX follows a microservices architecture with clear separation of concerns. The platform acts as an intermediary between external entities (Consumers, Providers, Application Users) and provides secure, policy-driven data exchange with comprehensive consent management.
 
-<img width="1218" height="1263" alt="image" src="https://github.com/user-attachments/assets/dacb9c6c-11c9-459f-8655-70bf7aea8662" />
+<img width="1218" height="1262" alt="image" src="https://github.com/user-attachments/assets/bf3992a8-34f7-46ed-9c7e-520d874d94c9" />
 
 
 ### External Entities
