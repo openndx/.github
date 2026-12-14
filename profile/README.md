@@ -3,9 +3,9 @@
 
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-![CI](https://img.shields.io/github/actions/workflow/status/OpenNDX/openndx-core/integration-tests.yml)
-![Security Scan](https://img.shields.io/github/actions/workflow/status/OpenNDX/openndx-core/security.yml)
-![Last Commit](https://img.shields.io/github/last-commit/OpenNDX/openndx-core)
+![CI](https://img.shields.io/github/actions/workflow/status/openndx/openndx/integration-tests.yml)
+![Security Scan](https://img.shields.io/github/actions/workflow/status/openndx/openndx/security.yml)
+![Last Commit](https://img.shields.io/github/last-commit/openndx/openndx)
 
 **OpenNDX** is an open-source platform that transforms how organizations exchange data. Instead of dealing with multiple disconnected data sources, OpenNDX acts as an intelligent intermediary that provides a single, unified point of access. Whether you're a large company, university, or government agency, this framework simplifies complex data requests by automatically coordinating between data providers, handling authorization, managing consent, and aggregating results into a single response.
 
@@ -49,7 +49,7 @@ OpenNDX offers powerful capabilities that set it apart from traditional data exc
 
 ### Quick Start
 
-1. For detailed setup instructions, prerequisites, and deployment guides, please refer to [openndx-core](https://github.com/OpenNDX/openndx-core).
+1. For detailed setup instructions, prerequisites, and deployment guides, please refer to [openndx](https://github.com/openndx/openndx).
 2. To see OpenNDX in action, check out [openndx-farajaland](https://github.com/OpenNDX/openndx-farajaland), which demonstrates a complete deployment for a fictional country. 
 
 ### Minimum Requirements
@@ -158,7 +158,7 @@ OpenNDX is built using open-source technologies:
 
 ## Contributing
 
-Thank you for wanting to contribute to OpenNDX Core! We welcome contributions from the community. Please see our [Contributing Guidelines](https://github.com/OpenNDX/openndx-core/tree/main/docs/contributing) for details on:
+Thank you for wanting to contribute to OpenNDX! We welcome contributions from the community. Please see our [Contributing Guidelines](https://github.com/openndx/openndx/blob/main/CONTRIBUTING.md) for details on:
 
 - Development setup
 - Code style and standards
@@ -169,9 +169,8 @@ Thank you for wanting to contribute to OpenNDX Core! We welcome contributions fr
 
 For detailed documentation, see the `docs/` directory. Service-specific documentation is available in each service's README:
 
-- [Orchestration Engine](https://github.com/OpenNDX/openndx-core/tree/main/exchange/orchestration-engine/README.md)
-- [Policy Decision Point](https://github.com/OpenNDX/openndx-core/tree/main/exchange/policy-decision-point/README.md)
-- [Consent Engine](https://github.com/OpenNDX/openndx-core/tree/main/exchange/consent-engine/README.md)
-- [Portal Backend (Configuration Manager)](https://github.com/OpenNDX/openndx-core/tree/main/portal-backend/README.md)
-- [Audit Service](https://github.com/OpenNDX/openndx-core/tree/main/audit-service/README.md)
-- [Observability Stack](https://github.com/OpenNDX/openndx-core/tree/main/observability/README.md)
+- [Orchestration Engine](https://github.com/openndx/openndx/blob/main/cmd/oe/README.md)
+- [Policy Decision Point](https://github.com/openndx/openndx/blob/main/cmd/pdp/README.md)
+- [Consent Engine](https://github.com/openndx/openndx/blob/main/cmd/ce/README.md)
+- [Portal Backend (Configuration Manager)](https://github.com/openndx/openndx/blob/main/cmd/pb/README.md)
+- [Audit records](https://github.com/openndx/openndx/blob/main/internal/audit/README.md)
