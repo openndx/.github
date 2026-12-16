@@ -50,7 +50,7 @@ OpenNDX offers powerful capabilities that set it apart from traditional data exc
 ### Quick Start
 
 1. For detailed setup instructions, prerequisites, and deployment guides, please refer to [openndx](https://github.com/openndx/openndx).
-2. To see OpenNDX in action, check out [openndx-farajaland](https://github.com/OpenNDX/openndx-farajaland), which demonstrates a complete deployment for a fictional country. 
+2. To see OpenNDX in action, check out [demo-farajaland](https://github.com/openndx/demo-farajaland), which demonstrates a complete deployment for a fictional country.
 
 ### Minimum Requirements
 
