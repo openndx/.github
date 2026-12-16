@@ -1,176 +1,26 @@
 # Open National Data Exchange (OpenNDX)
-**_Secure Data Exchange Platform_**
 
+OpenNDX is an open-source data exchange platform by [Lanka Software Foundation](https://opensource.lk/). A data consumer sends one query, and OpenNDX checks the consumer's access, gets the data owner's consent where required, fetches the data from the organizations that hold it, and returns one merged answer.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-![CI](https://img.shields.io/github/actions/workflow/status/openndx/openndx/integration-tests.yml)
-![Security Scan](https://img.shields.io/github/actions/workflow/status/openndx/openndx/security.yml)
-![Last Commit](https://img.shields.io/github/last-commit/openndx/openndx)
+## Key features
 
-**OpenNDX** is an open-source platform that transforms how organizations exchange data. Instead of dealing with multiple disconnected data sources, OpenNDX acts as an intelligent intermediary that provides a single, unified point of access. Whether you're a large company, university, or government agency, this framework simplifies complex data requests by automatically coordinating between data providers, handling authorization, managing consent, and aggregating results into a single response.
-
-<p align="center">
-  •   <a href="#why-openndx">Why OpenNDX?</a> •
-  <a href="#key-features">Key Features</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#contributing">Contributing</a> •
-  <a href="#license">License</a> •
-</p>
-
-## Why OpenNDX?
-
-OpenNDX is designed to solve the complex challenge of secure, compliant data exchange across organizations. Traditional approaches require building custom integrations for each data source, managing multiple authentication systems, and handling consent workflows manually. OpenNDX eliminates this complexity by providing a unified platform that handles all these concerns automatically.
-
-The platform ensures **data sovereignty**—each provider maintains full control over their own data and systems, while OpenNDX handles the orchestration, security, and compliance. Every request is traced with a unique trace ID, enabling complete audit trails for compliance with regulations like GDPR. Policy checks happen at the field level, ensuring fine-grained access control that protects sensitive information.
-
-OpenNDX is built to scale, with each service running independently and communicating through well-defined APIs. Services can be deployed together or separately, allowing organizations to start small and grow as needed. The optional audit service and observability stack can be added when required, without disrupting core functionality.
-
-## Key Features
-
-OpenNDX offers powerful capabilities that set it apart from traditional data exchange solutions:
-
-| Feature | Status |
-|---------|--------|
-| **Unified Data Access** – Single GraphQL endpoint to access data from multiple providers | Completed |
-| **Field-Level Authorization** – Attribute-based access control (ABAC) with granular permissions | Completed |
-| **Consent Management** – Complete consent workflow for data owners with citizen-facing portal | Completed |
-| **Distributed Tracing** – Full audit trail with trace ID correlation across all services | Completed |
-| **GraphQL Federation** – Intelligent query splitting and parallel data fetching | Completed |
-| **Multi-Provider Support** – Connect multiple data providers with different schemas | Completed |
-| **Optional Audit Logging** – Comprehensive audit service for compliance tracking | Completed |
-| **Optional Observability** – Metrics collection and visualization (Prometheus, Grafana) | Completed |
-| **Identity Provider Integration** – Integration with IdP systems | In Progress |
-| **Graceful Degradation** – Services function normally even if optional components are unavailable | Completed |
-| **Docker Ready** – Containerized services with Docker Compose orchestration | Completed |
-| **Microservices Architecture** – Independent, scalable services with well-defined APIs | Completed |
-
-## Getting Started
-
-### Quick Start
-
-1. For detailed setup instructions, prerequisites, and deployment guides, please refer to [openndx](https://github.com/openndx/openndx).
-2. To see OpenNDX in action, check out [demo-farajaland](https://github.com/openndx/demo-farajaland), which demonstrates a complete deployment for a fictional country.
-
-### Minimum Requirements
-
-- **Go 1.21+** (for backend services)
-- **Node.js 18+** (for frontend portals)
-- **PostgreSQL 13+** (for data persistence)
-- **Docker and Docker Compose** (for containerized deployment)
-
-### Software Installation
-
-Ensure you have the following installed:
-
-- [Git](https://git-scm.com/downloads)
-- [Go](https://golang.org/dl/) (version 1.21 or higher)
-- [Node.js](https://nodejs.org/) (version 18 or higher)
-- [Docker Engine](https://docs.docker.com/engine/install/)
-- [Docker Compose](https://docs.docker.com/compose/install/)
-
-
+- **One query, many providers:** the Orchestration Engine splits a GraphQL query into one sub-query per provider, runs them in parallel and merges the results.
+- **No copy of the data:** OpenNDX doesn't store the records it exchanges.
+- **Field-level access control:** each field can require an access grant, the data owner's consent, both or neither.
+- **Consent that data owners control:** owners approve, reject or revoke each request in the Consent Portal.
+- **Managed from a CLI or an API:** members, schemas, applications and their access are registered with the `ondx` CLI or the management API.
+- **Ready to deploy:** each release publishes container images, a Helm chart for Kubernetes and `ondx` binaries.
 
 ## Architecture
 
-### System Overview
+![A data consumer app sends one GraphQL query to the Orchestration Engine, which asks the Policy Decision Point for an access decision, then the Consent Engine for consent when required, and sends sub-queries to the data providers. Citizens decide in the Consent Portal, and operators manage OpenNDX with the ondx CLI and the Portal Backend. ThunderID (Embedded IdP) issues every token: the app gets its token with its client credentials, and the Portal Backend creates application clients in it.](https://raw.githubusercontent.com/openndx/openndx/main/docs/diagrams/overview.svg)
 
-OpenNDX follows a microservices architecture with clear separation of concerns. The platform acts as an intermediary between external entities (Consumers, Providers, Application Users) and provides secure, policy-driven data exchange with comprehensive consent management.
+The Orchestration Engine takes the consumer's query, asks the Policy Decision Point whether the consumer may read each field, and asks the Consent Engine for the data owner's consent where a field needs it. It then queries the providers in parallel and merges their answers. Operators manage members, schemas, applications and their access through the Portal Backend, with the `ondx` CLI, and ThunderID issues every token. The [architecture page](https://github.com/openndx/openndx/blob/main/docs/ARCHITECTURE.md) has the full picture.
 
-<img width="1218" height="1262" alt="image" src="https://github.com/user-attachments/assets/bf3992a8-34f7-46ed-9c7e-520d874d94c9" />
+## Repositories
 
-
-### External Entities
-
-**External Actors:**
-- **Application Users** - End users who interact with consumer applications and manage their consent through the Consent Portal
-- **User IdP** - External Identity Provider that authenticates Application Users for consumer applications
-- **Consumers** - Organizations running applications that request data through OpenNDX
-  - **Consumer Applications** - Applications (e.g., Application 1, Application 2) that send data requests to OpenNDX
-- **Providers** - Organizations offering data sources
-  - **Data Sources** - External data systems (e.g., Data Source 1, Data Source 2) that provide data to OpenNDX
-- **OpenNDX Admin** - Administrative users who manage the platform through the Admin Portal
-- **OpenNDX Members** - Provider and Consumer organization representatives who manage their configurations through the Member Portal
-
-### OpenNDX System Components
-
-#### Portals (React/TypeScript)
-
-- **Consent Portal** - Citizen-facing interface for Application Users to manage their data consent preferences
-- **Admin Portal** - Administrative dashboard for OpenNDX Admins to manage platform-wide settings and configurations
-- **Member Portal** - Interface for OpenNDX Members (Providers and Consumers) to manage their data sources, applications, and configurations
-
-#### Identity Provider
-
-- **OpenNDX IdP** - Identity Provider that authenticates and manages identities within the OpenNDX system, handling authentication for portals and internal services
-
-#### Gateways
-
-- **API Gateway (Ingress)** - Primary entry point for external applications and portals into the OpenNDX system
-  - Routes requests from Consumer Applications, Consent Portal, Admin Portal, and Member Portal
-  - Forwards requests to internal services: OpenNDX IdP, Orchestration Engine, Configuration Manager, Consent Engine, Policy Decision Point, and Audit Service
-- **Egress Gateway** - Exit point for OpenNDX to communicate with external data sources
-  - Receives requests from Secure Token Service
-  - Routes requests to Provider Data Sources
-- **API Gateway (Egress for Auxiliary Services)** - Gateway for auxiliary services to communicate externally (for monitoring and management tools)
-
-#### Backend Services (Go)
-- **Orchestration Engine** (Port 8080) - Data exchange workflow orchestration, GraphQL API, query federation and parallel data fetching. Coordinates with Secure Token
-- **Secure Token Service** - Part of Orchestration Engine. Manages secure tokens for external communication with data providers and handles JWT token generation and validation for egress requests
-- **Policy Decision Point** (Port 8082) - Field-level policy enforcement. Manages policy rules in the Policy Store
-- **Consent Engine** (Port 8081) - Consent management and workflow coordination. Validates consent before data access and manages consent records in the Consent Store
-- **Configuration Manager** (`portal-backend/`, Port 3000) - Backend API for Admin Portal and Member Portal. Handles schema submissions, application processing, and member management
-
-#### Data Stores
-- **Data Source & Applications Configuration** - Stores configuration details for data sources and applications (managed by Configuration Manager/Portal Backend)
-- **Consent Store** - Stores user consent records (managed by Consent Engine)
-- **Policy Store** - Stores policy rules and metadata (managed by Policy Decision Point)
-
-#### Auxiliary Services
-
-- **Observability Stack** (`observability/`) - Metrics collection and visualization (Prometheus, Grafana)
-- **Audit Service** (`audit-service/`) - Audit logging and event tracking (services function normally without it)
-  
-### Data Flow
-
-1. **Data Consumer Request**: Consumer Application sends GraphQL query to Orchestration Engine via API Gateway (Ingress)
-2. **Authentication**: Request is authenticated through OpenNDX IdP
-3. **Authorization Check**: Orchestration Engine queries Policy Decision Point for field-level permissions
-4. **Consent Verification**: If consent is required, Orchestration Engine coordinates with Consent Engine to verify user consent
-5. **Configuration Lookup**: Orchestration Engine queries Configuration Manager for data source and application configurations
-6. **Token Generation**: Secure Token Service generates secure tokens for external provider communication
-7. **Data Federation**: Orchestration Engine splits query, and Secure Token Service routes requests through Egress Gateway to multiple Provider Data Sources in parallel
-8. **Response Aggregation**: Results are merged and returned as unified GraphQL response through API Gateway (Ingress)
-9. **Audit Logging**: All service interactions are logged to Audit Service for compliance tracking
-
-### Open Source Components
-
-OpenNDX is built using open-source technologies:
-
-- **Go** - Backend services and APIs
-- **GraphQL** - Unified query language for data access
-- **React/TypeScript** - Frontend portals
-- **Open Policy Agent (OPA)** - Policy evaluation engine
-- **PostgreSQL** - Data persistence
-- **Docker** - Containerization and orchestration
-- **Prometheus & Grafana** - Metrics and monitoring (optional)
-- **OpenTelemetry** - Vendor-agnostic observability (optional)
-
-## Contributing
-
-Thank you for wanting to contribute to OpenNDX! We welcome contributions from the community. Please see our [Contributing Guidelines](https://github.com/openndx/openndx/blob/main/CONTRIBUTING.md) for details on:
-
-- Development setup
-- Code style and standards
-- Pull request process
-- Reporting issues
-
-## Documentation
-
-For detailed documentation, see the `docs/` directory. Service-specific documentation is available in each service's README:
-
-- [Orchestration Engine](https://github.com/openndx/openndx/blob/main/cmd/oe/README.md)
-- [Policy Decision Point](https://github.com/openndx/openndx/blob/main/cmd/pdp/README.md)
-- [Consent Engine](https://github.com/openndx/openndx/blob/main/cmd/ce/README.md)
-- [Portal Backend (Configuration Manager)](https://github.com/openndx/openndx/blob/main/cmd/pb/README.md)
-- [Audit records](https://github.com/openndx/openndx/blob/main/internal/audit/README.md)
+| Repository                                                      | What it holds                                                                                                                                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`openndx`](https://github.com/openndx/openndx)                 | The services, the `ondx` CLI, the Consent Portal, the Helm chart, and the documentation, also published at [openndx.github.io/openndx](https://openndx.github.io/openndx/) |
+| [`demo-farajaland`](https://github.com/openndx/demo-farajaland) | A reference implementation of OpenNDX for Farajaland, a fictional country                                                                                                  |
+| [`homebrew-tap`](https://github.com/openndx/homebrew-tap)       | The Homebrew tap for the `ondx` CLI                                                                                                                                        |
